@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrackEase | Courier Tracking</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">Track<span>Ease</span></a><span class="tag">SMART COURIER TRACKING</span></header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">YOUR PARCEL, IN MOTION</p>
+    <h1>Every delivery.<br><span>One clear journey.</span></h1>
+    <p class="sub">Track your shipment and see its latest reported location.</p>
+    <form id="trackForm" class="search">
+      <input id="trackingInput" placeholder="Enter your tracking number" required>
+      <button type="submit">Track parcel →</button>
+    </form>
+    <p id="message" class="message">Try a tracking number created by your admin.</p>
+  </section>
+  <section id="result" class="result hidden">
+    <div class="summary">
+      <div><p class="eyebrow">SHIPMENT STATUS</p><h2 id="status">—</h2><p id="destination" class="muted"></p></div>
+      <div class="tracking-pill" id="trackingLabel"></div>
+    </div>
+    <div class="map-wrap"><div id="map"></div><div id="mapHint" class="map-hint">Waiting for the courier's first GPS update…</div></div>
+    <p class="muted small" id="updatedAt"></p>
+  </section>
+</main>
+<footer>TrackEase · Portfolio project</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/app.js"></script>
+</body></html>

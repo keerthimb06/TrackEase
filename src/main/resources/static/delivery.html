@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TrackEase | Delivery Dashboard</title>
+
+    <link rel="stylesheet" href="delivery.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>TrackEase</h2>
+            <span>Delivery Portal</span>
+        </div>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#shipments">My Shipments</a>
+            <a href="#gps">GPS Tracking</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Delivery Personnel</p>
+            <h3 id="deliveryPersonName">DELIVERY001</h3>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Delivery Dashboard</h1>
+                <p>Manage your assigned deliveries.</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">D</div>
+                <div>
+                    <strong>Delivery Personnel</strong>
+                    <small id="deliveryId">DELIVERY001</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Assigned Shipments</p>
+                <h2 id="totalShipments">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Deliveries</p>
+                <h2 id="pendingShipments">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Out for Delivery</p>
+                <h2 id="outForDelivery">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Delivered</p>
+                <h2 id="deliveredShipments">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Shipment Section -->
+        <section class="shipment-section" id="shipments">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Assigned Shipments</h2>
+                    <p>View and manage your delivery assignments.</p>
+                </div>
+
+                <button id="refreshButton" type="button">
+                    Refresh
+                </button>
+            </div>
+
+
+            <div class="search-box">
+                <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by tracking number..."
+                >
+            </div>
+
+
+            <div id="shipmentContainer">
+
+                <div class="loading">
+                    Loading assigned shipments...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GPS Section -->
+        <section class="gps-section" id="gps">
+
+            <div>
+                <h2>GPS Location Sharing</h2>
+                <p>
+                    Share your current GPS coordinates
+                    to update shipment locations.
+                </p>
+            </div>
+
+            <div class="gps-controls">
+
+                <select id="gpsShipment">
+                    <option value="">Select shipment</option>
+                </select>
+
+                <button id="startGpsButton" type="button">
+                    Start GPS Sharing
+                </button>
+
+                <button id="stopGpsButton" type="button" disabled>
+                    Stop GPS Sharing
+                </button>
+
+            </div>
+
+            <p id="gpsMessage">
+                GPS sharing is currently inactive.
+            </p>
+
+            <div id="gpsCoordinates">
+                Coordinates will appear here.
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 TrackEase Courier Management System
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="delivery.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+
+### Create a new shipment
+
+POST http://localhost:8081/api/shipments
+Content-Type: application/json
+
+{
+  "senderName": "Sender",
+  "receiverName": "Receiver",
+  "destination": "Bangalore"
+}
+
+### Track an existing shipment
+
+GET http://localhost:8081/api/shipments/TE08B7927D60
+Accept: application/json
+
+
+### Update courier GPS location
+
+POST http://localhost:8081/api/shipments/TE08B7927D60/location
+Content-Type: application/json
+
+{
+  "latitude": 12.9716,
+  "longitude": 77.5946
+}
+
+### Test 8: Get shipment location history
+GET http://localhost:8081/api/shipments/TE08B7927D60/locations
+Accept: application/json
+
+### Test 9: Update shipment status
+PATCH http://localhost:8081/api/shipments/TE08B7927D60/status?status=IN_TRANSIT
+Accept: application/json
+
+### Test 10: Verify updated shipment status
+GET http://localhost:8081/api/shipments/TE08B7927D60
+Accept: application/json

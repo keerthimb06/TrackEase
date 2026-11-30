@@ -1,0 +1,15 @@
+:root{--ink:#17233b;--muted:#6d7890;--blue:#315efb;--line:#e7ebf3;--bg:#f6f8fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,Arial}
+.topbar{height:76px;padding:0 max(calc((100% - 1080px)/2),24px);display:flex;align-items:center;justify-content:space-between;background:white;border-bottom:1px solid var(--line)}
+.brand{font-size:25px;font-weight:850;color:var(--ink);text-decoration:none;letter-spacing:-1px}.brand span{color:var(--blue)}
+.tag,.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:800;color:var(--blue)}
+main{max-width:1080px;margin:0 auto;padding:76px 24px}.hero{max-width:690px;margin:0 auto 55px;text-align:center}
+h1{font-size:clamp(42px,7vw,68px);line-height:1.04;letter-spacing:-3px;margin:18px 0}.hero h1 span{color:var(--blue)}
+.sub,.muted{color:var(--muted)}.sub{font-size:17px;margin-bottom:28px}
+.search{display:flex;background:white;padding:7px;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 35px #20345c0d}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:14px;font-size:15px}.search button{border:0;border-radius:10px;background:var(--blue);color:white;font-weight:750;padding:0 20px;cursor:pointer}
+.message{font-size:13px;color:var(--muted)}.result{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 15px 40px #20345c0a}
+.hidden{display:none}.summary{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.summary h2{margin:5px 0;text-transform:capitalize}.tracking-pill{background:#eef2ff;color:var(--blue);padding:10px 13px;border-radius:9px;font-size:12px;font-weight:800}
+.map-wrap{position:relative}#map{height:360px;border-radius:13px;z-index:1}.map-hint{position:absolute;z-index:500;top:12px;left:50%;transform:translateX(-50%);background:white;padding:9px 13px;border-radius:8px;font-size:12px;box-shadow:0 3px 15px #0002;white-space:nowrap}
+.small{font-size:12px;margin-top:14px}footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:600px){main{padding:48px 16px}.tag{font-size:9px}.search{flex-direction:column}.search button{padding:14px}.summary{align-items:flex-start;flex-direction:column}#map{height:300px}}

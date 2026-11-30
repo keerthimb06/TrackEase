@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrackEase | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>Track<span>Ease</span></h2>
+        <p class="admin-label">ADMIN PANEL</p>
+
+        <nav>
+            <a class="active" href="admin.html">Dashboard</a>
+            <a href="#shipments">Shipments</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Courier Management System
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to TrackEase administration</p>
+            </div>
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <span>Administrator</span>
+            </div>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Shipments</p>
+                <h2 id="totalShipments">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Booked</p>
+                <h2 id="bookedShipments">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>In Transit</p>
+                <h2 id="transitShipments">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Delivered</p>
+                <h2 id="deliveredShipments">0</h2>
+            </div>
+        </section>
+
+        <section class="shipment-section" id="shipments">
+            <div class="section-heading">
+                <div>
+                    <h2>All Shipments</h2>
+                    <p>Manage and monitor your courier deliveries</p>
+                </div>
+
+                <button onclick="loadShipments()">Refresh</button>
+            </div>
+
+            <div class="filters">
+                <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search tracking number or receiver..."
+                >
+
+                <select id="statusFilter">
+                    <option value="ALL">All Statuses</option>
+                    <option value="BOOKED">Booked</option>
+                    <option value="PICKED_UP">Picked Up</option>
+                    <option value="IN_TRANSIT">In Transit</option>
+                    <option value="OUT_FOR_DELIVERY">Out for Delivery</option>
+                    <option value="DELIVERED">Delivered</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Tracking Number</th>
+                        <th>Receiver</th>
+                        <th>Destination</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="shipmentTable">
+                    <tr>
+                        <td colspan="6">Loading shipments...</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="message"></p>
+        </section>
+    </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
