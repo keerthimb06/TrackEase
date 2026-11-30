@@ -1,45 +1,58 @@
-# TrackEase — Courier Tracking System
+# TrackEase – Courier Tracking System
 
-A Java 17 + Spring Boot + MySQL courier tracking portfolio project.
+A full-stack courier tracking application developed using **Java 23, Spring Boot, Spring Security, MySQL, HTML, CSS, and JavaScript**.
+
+## Technology Stack
+
+- Java 23 (development environment)
+- Spring Boot
+- Spring Security
+- Maven
+- MySQL 8+
+- HTML5, CSS3, JavaScript
+
+## Features
+
+- Shipment creation and tracking
+- Unique tracking numbers
+- Shipment status management
+- GPS location updates
+- Shipment location history
+- Map-based tracking interface
+- Admin account initialization
+- Delivery personnel account initialization
+- Authentication and password hashing
 
 ## Requirements
-- JDK 17+
+
+- JDK 23
 - Maven 3.9+
 - MySQL 8+
 
-## Run locally
-1. Create a MySQL database named `trackease` (or let MySQL create it if your user has permission).
-2. Set environment variables if needed:
-   - `DB_URL=jdbc:mysql://localhost:3306/trackease`
-   - `DB_USERNAME=root`
-   - `DB_PASSWORD=your_password`
-3. Run: `mvn spring-boot:run`
-4. Open: http://localhost:8080
+## Run Locally
 
-## API endpoints
-- `POST /api/shipments` — create shipment
-- `GET /api/shipments/{trackingNumber}` — track shipment
-- `POST /api/shipments/{trackingNumber}/location` — submit GPS coordinates
-- `GET /api/shipments/{trackingNumber}/locations` — location history
-- `PATCH /api/shipments/{trackingNumber}/status?status=IN_TRANSIT` — update status
+### 1. Clone the repository
 
-### Create a test shipment
 ```bash
-curl -X POST http://localhost:8080/api/shipments \
-  -H "Content-Type: application/json" \
-  -d '{"senderName":"Asha","receiverName":"Ravi","destination":"Bengaluru"}'
-```
-Copy the `trackingNumber` returned by the API.
-
-### Submit a test location
-```bash
-curl -X POST http://localhost:8080/api/shipments/PASTE_TRACKING_NUMBER/location \
-  -H "Content-Type: application/json" \
-  -d '{"latitude":12.9716,"longitude":77.5946}'
+git clone https://github.com/keerthimb06/TrackEase.git
+cd TrackEase
 ```
 
-## Current milestone
-Day 1 foundation: shipment creation, tracking lookup, location history endpoint, and map UI with 5-second polling.
+### 2. Configure database environment variables
 
-## Important before public launch
-This is a learning MVP, not yet production-secure. Before public deployment, add authentication/authorization for admin and courier endpoints, HTTPS, rate limiting, audit logging, privacy/consent for location sharing, and a managed database with backups. Browser GPS requires HTTPS (localhost is allowed for development). A customer should never be able to submit a courier's location.
+```text
+DB_URL=jdbc:mysql://localhost:3306/trackease?createDatabaseIfNotExist=true
+DB_USERNAME=root
+DB_PASSWORD=your_mysql_password
+```
+
+### 3. Configure initial admin and delivery accounts
+
+Set these environment variables in your run configuration:
+
+```text
+TRACKEASE_ADMIN_USERNAME=your_admin_username
+TRACKEASE_ADMIN_EMAIL=your_admin_email
+TRACKEASE_ADMIN_PASSWORD=your_strong_password
+
+TRACKEASE_DELIVERY_USERNAME=your
