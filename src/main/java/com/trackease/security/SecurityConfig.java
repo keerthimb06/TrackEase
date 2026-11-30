@@ -19,8 +19,6 @@ public class SecurityConfig {
             HttpSecurity http) throws Exception {
 
         http
-
-                // CSRF protection for session-based authentication
                 .csrf(csrf -> csrf
                         .csrfTokenRepository(
                                 CookieCsrfTokenRepository.withHttpOnlyFalse()
@@ -30,93 +28,77 @@ public class SecurityConfig {
                         )
                 )
 
-                // Access permissions
                 .authorizeHttpRequests(auth -> auth
 
-                        // Public customer registration
+                        // Public registration and CSRF
                         .requestMatchers(
-                                HttpMethod.POST,
-                                "/api/auth/register"
+                                HttpMethod.POST, "/api/auth/register"
                         ).permitAll()
 
-                        // Public CSRF token endpoint
                         .requestMatchers(
-                                HttpMethod.GET,
-                                "/api/auth/csrf"
+                                HttpMethod.GET, "/api/auth/csrf"
                         ).permitAll()
 
                         // Public customer frontend
                         .requestMatchers(
-                                "/",
-                                "/index.html",
-                                "/styles.css",
-                                "/app.js"
-                        ).permitAll()
-
-                        // Public customer location history
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/api/shipments/*/locations"
+                                "/", "/index.html", "/styles.css", "/app.js"
                         ).permitAll()
 
                         // Admin dashboard
                         .requestMatchers(
-                                "/admin.html",
-                                "/admin.css",
-                                "/admin.js"
-                        ).hasRole("ADMIN")
-
-                        // Admin shipment access
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/api/shipments"
-                        ).hasRole("ADMIN")
-
-                        .requestMatchers(
-                                HttpMethod.POST,
-                                "/api/shipments"
+                                "/admin.html", "/admin.css", "/admin.js"
                         ).hasRole("ADMIN")
 
                         // Delivery dashboard
                         .requestMatchers(
-                                "/delivery.html",
-                                "/delivery.css",
-                                "/delivery.js"
+                                "/delivery.html", "/delivery.css", "/delivery.js"
                         ).hasRole("DELIVERY_PERSON")
 
-                        // Assigned shipments - delivery personnel only
+                        // Admin shipment access
                         .requestMatchers(
-                                HttpMethod.GET,
-                                "/api/shipments/assigned"
+                                HttpMethod.GET, "/api/shipments"
+                        ).hasRole("ADMIN")
+
+                        .requestMatchers(
+                                HttpMethod.POST, "/api/shipments"
+                        ).hasRole("ADMIN")
+
+                        // Delivery assigned shipments
+                        .requestMatchers(
+                                HttpMethod.GET, "/api/shipments/assigned"
                         ).hasRole("DELIVERY_PERSON")
 
                         // Public individual shipment tracking
                         .requestMatchers(
                                 HttpMethod.GET,
-                                "/api/shipments/*"
+                                "/api/shipments/{trackingNumber}"
                         ).permitAll()
 
-                        // GPS updates - delivery personnel only
+                        // Public shipment location history
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/shipments/{trackingNumber}/locations"
+                        ).permitAll()
+
+                        // Delivery GPS updates
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/api/shipments/*/location"
+                                "/api/shipments/{trackingNumber}/location"
                         ).hasRole("DELIVERY_PERSON")
 
                         // Shipment status updates
                         .requestMatchers(
                                 HttpMethod.PATCH,
-                                "/api/shipments/*/status"
+                                "/api/shipments/{trackingNumber}/status"
                         ).hasAnyRole("ADMIN", "DELIVERY_PERSON")
 
-                        // Deny all other unconfigured routes
+                        // Deny all other routes
                         .anyRequest().denyAll()
                 )
 
-                // Login and logout
                 .formLogin(Customizer.withDefaults())
                 .logout(Customizer.withDefaults())
 
-                // Session-based authentication
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(
                                 SessionCreationPolicy.IF_REQUIRED
